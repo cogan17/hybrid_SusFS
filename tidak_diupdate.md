@@ -33,5 +33,6 @@ Format baris wajib: `| Sumber | hash penuh | judul | alasan |` (dipotong per `|`
 | Brene | 1876404a5691d2121c6ee7a295be15354899e0d0 | bump: version to v0.0.77 | Versi Brene |
 | Brene | 3fcac6245252683e0cecb8b31632cd1a2efafe01 | webui: drop dead modules | Khusus WebUI Brene |
 | Brene | cadabd9beb398f33bdd2373448b0aef95a29db53 | add: post-boot.sh stage and move some features to it | Restrukturisasi tahap boot internal Brene; fitur relevannya sudah ada di hybrid_susfs |
+| Brene | 34835699e0802229cae8fef8d4736b3bd580e402 | improve: add support for SUSFS 2.5.0 | hybrid_susfs memakai pola v2.* di customize.sh yang sudah menerima v2.5.0 dan semua v2.x; BRENE pakai whitelist eksak |
 
 Diambil dari tinjauan yang sama (tidak dicatat di atas): Brene `0803d8b` (paket `com.sukisu.nova`) → v0.17.
