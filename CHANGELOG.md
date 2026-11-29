@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18
+
+- 🇮🇩 Dibangun dengan mesin SUSFS simonpunk terbaru yang memuat perbaikan **sus_path untuk proses isolated** (mis. renderer Chrome). Tidak ada perubahan pengaturan; hanya mesin inti yang lebih baru.
+- 🇬🇧 Built with the latest simonpunk SUSFS engine, which includes a **sus_path fix for isolated processes** (e.g. Chrome renderers). No settings changes; only a newer core engine.
+
 ## v0.17
 
 - 🇮🇩 Tambah dukungan paket manager **SukiSU Nova** (`com.sukisu.nova`) ke penyembunyian direktori manager & pengecualian /data/adb (dari pembaruan BRENE). Review pembaruan SideX & BRENE lain: tidak ada yang perlu digabung (prop vbmeta SideX sudah tercakup lebih lengkap di modul; sisa BRENE berupa kustomisasi, hapus-direktori yang lebih berisiko, atau khusus WebUI BRENE).
