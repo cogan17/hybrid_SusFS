@@ -1,0 +1,6 @@
+# Paket aplikasi yang folder /sdcard/Android/{data,media,obb}/<paket>-nya disembunyikan dari aplikasi lain.
+# Satu nama paket per baris. Dipakai hanya bila toggle "Sembunyikan folder app pilihan" menyala.
+# Untuk app yang kamu sembunyikan dari daftar aplikasi (HMA) tapi folder sdcard-nya masih bocor.
+# One package name per line. Hides that app external dir from other apps when the toggle is on.
+# Contoh / example:
+# com.sevtinge.hyperceiler

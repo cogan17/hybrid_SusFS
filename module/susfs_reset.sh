@@ -92,6 +92,8 @@ echo -e "# this contains paths you want to redirect with\n# open redirect at boo
 printf "$legit_mounts" > "$config/legit_mounts.txt"
 # Reset priority_extra_packages.txt
 printf '%s\n' '# Paket tambahan untuk filter UID (pendamping HMA-OSS), satu nama paket per baris.' '# Dipakai hanya bila salah satu toggle filter UID menyala. Paket harus terpasang dan ber-UID 10000-19999.' '# Cari nama paket dari UID dulu: sh /data/adb/modules/hybrid_susfs/priority_uid.sh diagnose <uid>' '# Extra packages for the UID filter (HMA-OSS companion), one package name per line.' > "$config/priority_extra_packages.txt"
+# Reset hide_app_dirs.txt
+printf '%s\n' '# Paket aplikasi yang folder /sdcard/Android/{data,media,obb}/<paket>-nya disembunyikan dari aplikasi lain.' '# Satu nama paket per baris. Dipakai hanya bila toggle "Sembunyikan folder app pilihan" menyala.' '# Untuk app yang kamu sembunyikan dari daftar aplikasi (HMA) tapi folder sdcard-nya masih bocor.' '# One package name per line. Hides that app external dir from other apps when the toggle is on.' '# Contoh / example:' '# com.sevtinge.hyperceiler' > "$config/hide_app_dirs.txt"
 # Reset sus_kstat_statically.json
 echo "[]" > "$config/sus_kstat_statically.json"
 

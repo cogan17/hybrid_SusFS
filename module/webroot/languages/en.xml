@@ -144,6 +144,10 @@
   <string id="brene_fix_data_local_tmp_inconsistencies_label">Fix /data/local/tmp inconsistencies</string>
   <string id="brene_hide_data_adb_label">Hide /data/adb (test manager first)</string>
   <string id="brene_hide_root_cgroup_label">Tidy root cgroup (Futile Test)</string>
+  <string id="brene_hide_app_dirs_label">Hide app folders</string>
+  <string id="brene_hide_extra_app_dirs_label">Hide chosen app folders</string>
+  <string id="brene_hide_app_dirs_note">Hide /sdcard/Android/{data,media,obb}/&lt;package&gt; of apps you list below (one package per line). For apps hidden from the app list (HMA) whose sdcard folder still leaks. Test the app still works after hiding.</string>
+  <string id="brene_hide_app_dirs_apply">Apply</string>
   <string id="brene_paths_hiding__non_standard_sdcard_android_label">Hide non-standard Android/ folders</string>
   <string id="brene_paths_hiding__non_standard_sdcard_label">Hide non-standard sdcard folders</string>
   <string id="brene_hide_custom_recovery_label">Hide custom recovery folders</string>

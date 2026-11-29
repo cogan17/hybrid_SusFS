@@ -158,6 +158,21 @@
                     <p id="priority_output" class="text-white text-xs font-sans normal-case mt-2" style="white-space:pre-wrap"></p>
 				</div>
 				<div class="stats flex flex-col divide-x-0 divide-y-0 white:bg-cyan-100/20 bg-cyan-100/20 dark:bg-black/20 mt-5 border-2 p-4 border-white backdrop-blur-[2.5px] min-w-full sm:min-w-[400px]">
+					<div class="text-white text-xl font-bold mb-3" data-i18n="brene_hide_app_dirs_label">Hide app folders</div>
+                    <div class="form-control">
+                        <label class="label cursor-pointer">
+                        <span class="text-white text-base" data-i18n="brene_hide_extra_app_dirs_label">Hide chosen app folders</span>
+                        <input type="checkbox" data-brene="config_hide_extra_app_dirs" data-on="1" data-off="0" class="toggle toggle-md toggle-error" />
+                        </label>
+                    </div>
+                    <p class="text-white/70 text-xs font-sans normal-case mt-2" data-i18n="brene_hide_app_dirs_note">Hide /sdcard/Android/{data,media,obb}/&lt;package&gt; of apps you list below (one package per line). For apps hidden from the app list (HMA) whose sdcard folder still leaks. Test the app still works after hiding.</p>
+                    <textarea id="hide_app_dirs_input" rows="4" placeholder="com.sevtinge.hyperceiler" class="textarea textarea-bordered bg-black border-white text-white font-sans text-sm mt-2 w-full" style="white-space:pre"></textarea>
+                    <div class="flex flex-row gap-2 mt-2" style="flex-wrap:wrap">
+                        <button class="btn btn-sm btn-outline border-white text-white" id="hide_app_dirs_apply" data-i18n="brene_hide_app_dirs_apply">Apply</button>
+                    </div>
+                    <p id="hide_app_dirs_output" class="text-white text-xs font-sans normal-case mt-2" style="white-space:pre-wrap"></p>
+				</div>
+				<div class="stats flex flex-col divide-x-0 divide-y-0 white:bg-cyan-100/20 bg-cyan-100/20 dark:bg-black/20 mt-5 border-2 p-4 border-white backdrop-blur-[2.5px] min-w-full sm:min-w-[400px]">
 					<div class="text-white text-xl font-bold mb-3" data-i18n="brene_spoof_label">Spoofing</div>
                     <div class="form-control">
                         <label class="label cursor-pointer">
