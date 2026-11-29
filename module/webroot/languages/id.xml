@@ -144,6 +144,10 @@
   <string id="brene_fix_data_local_tmp_inconsistencies_label">Perbaiki kejanggalan /data/local/tmp</string>
   <string id="brene_hide_data_adb_label">Sembunyikan /data/adb (uji manager dulu)</string>
   <string id="brene_hide_root_cgroup_label">Rapikan cgroup root (Futile Test)</string>
+  <string id="brene_hide_app_dirs_label">Sembunyikan folder app</string>
+  <string id="brene_hide_extra_app_dirs_label">Sembunyikan folder app pilihan</string>
+  <string id="brene_hide_app_dirs_note">Sembunyikan /sdcard/Android/{data,media,obb}/&lt;paket&gt; dari aplikasi yang kamu daftar di bawah (satu paket per baris). Untuk app yang disembunyikan HMA tapi folder sdcard-nya masih bocor. Pastikan app tetap jalan setelah disembunyikan.</string>
+  <string id="brene_hide_app_dirs_apply">Terapkan</string>
   <string id="brene_paths_hiding__non_standard_sdcard_android_label">Sembunyikan folder Android/ tidak standar</string>
   <string id="brene_paths_hiding__non_standard_sdcard_label">Sembunyikan folder sdcard tidak standar</string>
   <string id="brene_hide_custom_recovery_label">Sembunyikan folder custom recovery</string>

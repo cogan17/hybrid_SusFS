@@ -339,6 +339,17 @@ brene_boot_completed() {
 			done
 		done
 
+		# Sembunyikan folder /sdcard/Android/{data,media,obb}/<paket> aplikasi pilihan pengguna
+		# (daftar di hide_app_dirs.txt). Untuk aplikasi yang disembunyikan HMA dari PackageManager tapi
+		# folder sdcard-nya masih bocor (Duck: Dangerous Apps / HMA mismatch). Validasi nama paket ulang.
+		[ "$config_hide_extra_app_dirs" = 1 ] && [ -f "$PERSISTENT_DIR/hide_app_dirs.txt" ] && while IFS= read -r pkg || [ -n "$pkg" ]; do
+			case "$pkg" in ""|\#*) continue ;; esac
+			echo "$pkg" | grep -qE '^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$' || continue
+			for d in data media obb; do
+				[ -e /storage/emulated/0/Android/$d/$pkg ] && brene_sus_path_loop /storage/emulated/0/Android/$d/$pkg
+			done
+		done < "$PERSISTENT_DIR/hide_app_dirs.txt"
+
 		[ "$config_paths_hiding__non_standard_sdcard" = 1 ] && {
 			standard="Alarms Android Audiobooks DCIM Documents Download Movies Music Notifications Pictures Podcasts Recordings Ringtones"
 			[ -n "$(resetprop ro.miui.ui.version.name)" ] && standard="$standard MIUI"

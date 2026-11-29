@@ -95,3 +95,43 @@ new MutationObserver(() => {
 	const out = document.getElementById("priority_output");
 	if (out && !out.dataset.loaded) { out.dataset.loaded = "1"; exec("cat /data/adb/ksu/hybrid_susfs/priority_uid_status.txt").then((r) => r.code === 0 && showPriority(r.stdout.trim())); }
 }).observe(document.documentElement, { childList: true, subtree: true });
+
+// Daftar folder app yang disembunyikan (hide_app_dirs.txt): textarea + Apply, nama paket divalidasi.
+const HIDE_APP_DIRS = "/data/adb/hybrid_susfs/hide_app_dirs.txt";
+const PKG_OK = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
+const HIDE_APP_DIRS_HEADER = [
+	"# Paket aplikasi yang folder /sdcard/Android/{data,media,obb}/<paket>-nya disembunyikan dari aplikasi lain.",
+	"# Satu nama paket per baris. Dipakai hanya bila toggle \"Sembunyikan folder app pilihan\" menyala.",
+	"# Untuk app yang kamu sembunyikan dari daftar aplikasi (HMA) tapi folder sdcard-nya masih bocor.",
+	"# One package name per line. Hides that app external dir from other apps when the toggle is on.",
+];
+// Muat isi file (hanya baris paket, tanpa komentar) ke textarea saat halaman muncul
+new MutationObserver(() => {
+	const ta = document.getElementById("hide_app_dirs_input");
+	if (!ta || ta.dataset.loaded) return;
+	ta.dataset.loaded = "1";
+	exec(`cat ${HIDE_APP_DIRS}`).then((r) => {
+		if (r.code !== 0) return;
+		const pkgs = r.stdout.split("\n").map((s) => s.trim()).filter((s) => s && !s.startsWith("#"));
+		ta.value = pkgs.join("\n");
+	});
+}).observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener("click", async (ev) => {
+	const btn = ev.target.closest && ev.target.closest("#hide_app_dirs_apply");
+	if (!btn || btn.disabled) return;
+	const ta = document.getElementById("hide_app_dirs_input");
+	const out = document.getElementById("hide_app_dirs_output");
+	const setOut = (t) => { if (out) out.textContent = t; };
+	const pkgs = (ta ? ta.value : "").split("\n").map((s) => s.trim()).filter(Boolean);
+	const bad = pkgs.find((p) => !PKG_OK.test(p));
+	if (bad) { toast("Nama paket tidak sah / invalid package: " + bad); setOut("Nama paket tidak sah: " + bad); return; }
+	btn.disabled = true;
+	await writes;
+	// Nama paket sudah divalidasi ([A-Za-z0-9._] saja) dan header tetap: aman di-single-quote
+	const args = HIDE_APP_DIRS_HEADER.concat(pkgs).map((s) => `'${s}'`).join(" ");
+	const { code } = await exec(`printf '%s\\n' ${args} > ${HIDE_APP_DIRS}`);
+	btn.disabled = false;
+	if (code !== 0) { toast("Gagal menyimpan / failed to save"); setOut("Gagal menyimpan"); return; }
+	setOut(`Tersimpan: ${pkgs.length} paket. Nyalakan toggle lalu reboot. / Saved ${pkgs.length} package(s). Enable the toggle and reboot.`);
+	toast((window.i18n && i18n.getTranslation("brene_reboot_label")) || "Changes apply after reboot");
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.19
+
+- 🇮🇩 Fitur baru **Sembunyikan folder app pilihan** (default mati): daftar paket yang bisa kamu isi di WebUI untuk menyembunyikan folder `/sdcard/Android/{data,media,obb}/<paket>` dari aplikasi lain. Untuk aplikasi yang kamu sembunyikan dari daftar aplikasi (HMA) tapi folder sdcard-nya masih bocor dan ditandai detektor (Duck: Dangerous Apps / HMA mismatch). **Uji dulu:** pastikan aplikasinya tetap jalan setelah folder disembunyikan.
+- 🇬🇧 New **Hide chosen app folders** (off by default): a package list you fill in the WebUI to hide `/sdcard/Android/{data,media,obb}/<package>` from other apps. For apps you hide from the app list (HMA) whose sdcard folder still leaks and gets flagged (Duck: Dangerous Apps / HMA mismatch). **Test first:** make sure the app still works after its folder is hidden.
+
 ## v0.18
 
 - 🇮🇩 Dibangun dengan mesin SUSFS simonpunk terbaru yang memuat perbaikan **sus_path untuk proses isolated** (mis. renderer Chrome). Tidak ada perubahan pengaturan; hanya mesin inti yang lebih baru.
