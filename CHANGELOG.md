@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.20
+
+- 🇮🇩 Fitur **folder app pilihan** diubah dari *menyembunyikan* (sus_path) menjadi **menghapus** folder `/sdcard/Android/{data,media,obb}/<paket>` tiap boot. Alasan: `sus_path` tidak andal di penyimpanan FUSE `/storage/emulated/0` (hook `readdir` kernel memakai `ilookup` pada superblock FUSE, inode anak sering ter-evict atau `d_ino` ≠ `i_ino`), sehingga Duck tetap melihat folder lewat listing + stat (Dangerous Apps / HMA mismatch). Menghapus foldernya (gaya BRENE) adalah satu-satunya cara andal. **PERINGATAN:** ini menghapus permanen data/cache eksternal app yang kamu daftar; tetap **default mati**.
+- 🇬🇧 The **chosen app folders** feature changed from *hiding* (sus_path) to **deleting** `/sdcard/Android/{data,media,obb}/<package>` on every boot. Why: `sus_path` is unreliable on the FUSE `/storage/emulated/0` storage (the kernel `readdir` hook uses `ilookup` on the FUSE superblock, child inodes are often evicted or `d_ino` ≠ `i_ino`), so Duck still sees the folder via listing + stat (Dangerous Apps / HMA mismatch). Deleting the folder (BRENE-style) is the only reliable way. **WARNING:** this permanently deletes the listed apps' external data/cache; still **off by default**.
+
 ## v0.19
 
 - 🇮🇩 Fitur baru **Sembunyikan folder app pilihan** (default mati): daftar paket yang bisa kamu isi di WebUI untuk menyembunyikan folder `/sdcard/Android/{data,media,obb}/<paket>` dari aplikasi lain. Untuk aplikasi yang kamu sembunyikan dari daftar aplikasi (HMA) tapi folder sdcard-nya masih bocor dan ditandai detektor (Duck: Dangerous Apps / HMA mismatch). **Uji dulu:** pastikan aplikasinya tetap jalan setelah folder disembunyikan.
