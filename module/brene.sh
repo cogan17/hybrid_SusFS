@@ -351,6 +351,17 @@ brene_boot_completed() {
 				[ -e /storage/emulated/0/Android/$d/$pkg ] && rm -rf "/storage/emulated/0/Android/$d/$pkg" && brene_log "rm_app_dir /storage/emulated/0/Android/$d/$pkg"
 			done
 		done < "$PERSISTENT_DIR/hide_app_dirs.txt"
+		# Hapus-saat-boot kalah lawan app yang aktif (Shizuku/Termux) yang membuat ulang foldernya.
+		# Awasi Android/{data,media,obb} dengan inotifyd; begitu folder paket di daftar dibuat lagi,
+		# hide_app_dirs_watch.sh menghapusnya kembali. Hanya direktori yang ada yang diawasi.
+		if [ "$config_hide_extra_app_dirs" = 1 ] && [ -f "$PERSISTENT_DIR/hide_app_dirs.txt" ]; then
+			watch_dirs=""
+			for d in data media obb; do
+				[ -d /storage/emulated/0/Android/$d ] && watch_dirs="$watch_dirs /storage/emulated/0/Android/$d:n"
+			done
+			# shellcheck disable=SC2086
+			[ -n "$watch_dirs" ] && inotifyd $MODDIR_BRENE/hide_app_dirs_watch.sh $watch_dirs &
+		fi
 
 		[ "$config_paths_hiding__non_standard_sdcard" = 1 ] && {
 			standard="Alarms Android Audiobooks DCIM Documents Download Movies Music Notifications Pictures Podcasts Recordings Ringtones"
