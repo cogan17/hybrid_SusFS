@@ -96,14 +96,14 @@ new MutationObserver(() => {
 	if (out && !out.dataset.loaded) { out.dataset.loaded = "1"; exec("cat /data/adb/ksu/hybrid_susfs/priority_uid_status.txt").then((r) => r.code === 0 && showPriority(r.stdout.trim())); }
 }).observe(document.documentElement, { childList: true, subtree: true });
 
-// Daftar folder app yang disembunyikan (hide_app_dirs.txt): textarea + Apply, nama paket divalidasi.
+// Daftar folder app yang dihapus (hide_app_dirs.txt): textarea + Apply, nama paket divalidasi.
 const HIDE_APP_DIRS = "/data/adb/hybrid_susfs/hide_app_dirs.txt";
 const PKG_OK = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
 const HIDE_APP_DIRS_HEADER = [
-	"# Paket aplikasi yang folder /sdcard/Android/{data,media,obb}/<paket>-nya disembunyikan dari aplikasi lain.",
-	"# Satu nama paket per baris. Dipakai hanya bila toggle \"Sembunyikan folder app pilihan\" menyala.",
-	"# Untuk app yang kamu sembunyikan dari daftar aplikasi (HMA) tapi folder sdcard-nya masih bocor.",
-	"# One package name per line. Hides that app external dir from other apps when the toggle is on.",
+	"# Paket aplikasi yang folder /sdcard/Android/{data,media,obb}/<paket>-nya DIHAPUS tiap boot.",
+	"# Satu nama paket per baris. Dipakai hanya bila toggle \"Hapus folder app pilihan\" menyala.",
+	"# PERINGATAN: menghapus permanen data/cache eksternal app tsb. Untuk app yang disembunyikan HMA tapi folder sdcard-nya bocor.",
+	"# One package per line. Deletes that app external dir on each boot when the toggle is on. WARNING: permanent.",
 ];
 // Muat isi file (hanya baris paket, tanpa komentar) ke textarea saat halaman muncul
 new MutationObserver(() => {

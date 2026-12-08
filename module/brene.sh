@@ -339,14 +339,16 @@ brene_boot_completed() {
 			done
 		done
 
-		# Sembunyikan folder /sdcard/Android/{data,media,obb}/<paket> aplikasi pilihan pengguna
-		# (daftar di hide_app_dirs.txt). Untuk aplikasi yang disembunyikan HMA dari PackageManager tapi
-		# folder sdcard-nya masih bocor (Duck: Dangerous Apps / HMA mismatch). Validasi nama paket ulang.
+		# Hapus folder /sdcard/Android/{data,media,obb}/<paket> aplikasi pilihan pengguna
+		# (daftar di hide_app_dirs.txt). sus_path TIDAK andal di FUSE /storage/emulated/0: hook
+		# readdir pakai ilookup(fuse_sb, ino) dan inode anak sering ter-evict / d_ino != i_ino, jadi
+		# folder tetap muncul di listing+stat (Duck: Dangerous Apps / HMA mismatch). Satu-satunya cara
+		# andal adalah menghapus foldernya (gaya BRENE remove_sus_dir). Destruktif, default MATI.
 		[ "$config_hide_extra_app_dirs" = 1 ] && [ -f "$PERSISTENT_DIR/hide_app_dirs.txt" ] && while IFS= read -r pkg || [ -n "$pkg" ]; do
 			case "$pkg" in ""|\#*) continue ;; esac
 			echo "$pkg" | grep -qE '^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$' || continue
 			for d in data media obb; do
-				[ -e /storage/emulated/0/Android/$d/$pkg ] && brene_sus_path_loop /storage/emulated/0/Android/$d/$pkg
+				[ -e /storage/emulated/0/Android/$d/$pkg ] && rm -rf "/storage/emulated/0/Android/$d/$pkg" && brene_log "rm_app_dir /storage/emulated/0/Android/$d/$pkg"
 			done
 		done < "$PERSISTENT_DIR/hide_app_dirs.txt"
 
