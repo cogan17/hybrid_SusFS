@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.21
+
+- 🇮🇩 Fitur **Hapus folder app pilihan** kini juga menghapus **ulang** folder begitu dibuat lagi (inotify). v0.20 hanya menghapus saat boot, jadi app yang aktif jalan (mis. Shizuku, Termux) membuat ulang folder `Android/data/<paket>`-nya dan tetap ketahuan Duck (Dangerous Apps / HMA mismatch). Sekarang `Android/{data,media,obb}` diawasi; folder paket di daftar langsung dihapus lagi tiap muncul. Masih *best-effort* (ada celah waktu sepersekian detik). Default tetap mati.
+- 🇬🇧 The **Remove chosen app folders** feature now also re-deletes the folder as soon as it is recreated (inotify). v0.20 only deleted at boot, so actively-running apps (e.g. Shizuku, Termux) recreated their `Android/data/<package>` folder and were still caught by Duck (Dangerous Apps / HMA mismatch). Now `Android/{data,media,obb}` is watched and a listed package's folder is deleted again whenever it appears. Still *best-effort* (a sub-second race window remains). Off by default.
+
 ## v0.20
 
 - 🇮🇩 Fitur **folder app pilihan** diubah dari *menyembunyikan* (sus_path) menjadi **menghapus** folder `/sdcard/Android/{data,media,obb}/<paket>` tiap boot. Alasan: `sus_path` tidak andal di penyimpanan FUSE `/storage/emulated/0` (hook `readdir` kernel memakai `ilookup` pada superblock FUSE, inode anak sering ter-evict atau `d_ino` ≠ `i_ino`), sehingga Duck tetap melihat folder lewat listing + stat (Dangerous Apps / HMA mismatch). Menghapus foldernya (gaya BRENE) adalah satu-satunya cara andal. **PERINGATAN:** ini menghapus permanen data/cache eksternal app yang kamu daftar; tetap **default mati**.
