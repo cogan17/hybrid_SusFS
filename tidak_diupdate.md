@@ -34,5 +34,24 @@ Format baris wajib: `| Sumber | hash penuh | judul | alasan |` (dipotong per `|`
 | Brene | 3fcac6245252683e0cecb8b31632cd1a2efafe01 | webui: drop dead modules | Khusus WebUI Brene |
 | Brene | cadabd9beb398f33bdd2373448b0aef95a29db53 | add: post-boot.sh stage and move some features to it | Restrukturisasi tahap boot internal Brene; fitur relevannya sudah ada di hybrid_susfs |
 | Brene | 34835699e0802229cae8fef8d4736b3bd580e402 | improve: add support for SUSFS 2.5.0 | hybrid_susfs memakai pola v2.* di customize.sh yang sudah menerima v2.5.0 dan semua v2.x; BRENE pakai whitelist eksak |
+| Brene | ee62df702d68192dbd4c9d8c0763d50575c5e23a | webui: drop Re-Malwack module (outdated and detectable) | Khusus WebUI Brene (daftar modul), WebUI hybrid_susfs berbeda |
+| Brene | 228917ee91d9bf08eafa4ca938663a5f23630e49 | improve: move more features to post-boot stage | Restrukturisasi tahap boot internal Brene; fitur relevannya sudah ada di hybrid_susfs |
+| Brene | c038ed00a96a24cecde83c3358b0e1781e6aefb1 | improve: new module description | Teks deskripsi modul Brene, kosmetik |
+| Brene | ccb6930d0b0a37875ddee7e28f751b7fabca1364 | drop: Spoof verified boot hash property | Dibatalkan sendiri oleh Brene di 263d054; hybrid_susfs tetap spoof prop vbmeta di spoof_system_properties |
+| Brene | 486bdcd4ad847d9255b13dfd9273bf99a796672a | improve: wait 1s instead of 3s in post-boot stage | Timing tahap post-boot khusus Brene |
+| Brene | 9d68a426c7c22bbcc4e76f468ac467b55fce76aa | refactor: Hide Vector Injection | Pindah kode antar tahap boot Brene (boot-completed ke post-boot); internal |
+| Brene | 042804e433cd6fdf18de5dd06af399ec4e8e146c | improve: add update_module_description wrapper | Helper deskripsi modul Brene, kosmetik |
+| Brene | 179391dc8b0c0cc681083a4ae9a3d2e7223e67ab | webui: add detection vectors | Khusus WebUI Brene |
+| Brene | 8efcd4256bb27189189ad52a3c32cde8d5230889 | bump: version to v0.0.78 | Versi Brene |
+| Brene | 263d0549757af103916405d92b116c6cc3168ddb | Revert drop Spoof verified boot hash property | Churn VBH Brene; hybrid_susfs sudah spoof prop vbmeta sendiri |
+| Brene | 6160de156adb9af9869103383980d7bf9f5a8d68 | improve: move Verified Boot Hash Property spoofing to post-fs-data stage | Timing spoof VBH khusus Brene; spoof prop vbmeta hybrid_susfs sudah jalan |
+| Brene | 5b05fddf35f28e1ffa4de06d09a511f69475799f | add: BreZygisk Unmount toggle | Khusus BreZygisk, tidak dipakai hybrid_susfs |
+| Brene | 3949ff972421cae9b54cd60d9488bb599bea483e | disable: Hide third party apps | Brene menonaktifkan fiturnya sendiri; tidak ada yang diambil |
+| Brene | 7063cd2a0b59ae99ddc8275935289c4afd1ffe94 | webui: fix: BreZygisk Unmount file not being created | Khusus BreZygisk/WebUI Brene |
+| Brene | 8cbd6248f3876f58cce8768dd8565541a5853c0a | add: Hide ADB socket | Menyembunyikan socket adbd (sinyal debugging, bukan root); di luar sasaran penyembunyian root hybrid_susfs |
+| Brene | 769263a9250690a1a6f94b45439f150c1ff926ab | improve: Hide KernelSU directories add com.resukisu.resukisu.dev package name | Paket build DEV ReSukiSU; rilis com.resukisu.resukisu sudah di daftar, varian dev tidak dipakai pengguna normal |
+| Brene | 03af5461a5061f62e7451e9f018db5e1dfaf780b | webui: add BetterKnownInstalled (BKI) module (detectable module) | Khusus WebUI Brene (daftar modul) |
+| Brene | b25b4ffd43fba61e85c45f822802b55ae74b8868 | webui: update the Integrity Box module id | Khusus WebUI Brene |
+| Brene | 1f6bc37a8c8895ed378de658a33e140ab20bc072 | webui: minor changes | Khusus WebUI Brene |
 
 Diambil dari tinjauan yang sama (tidak dicatat di atas): Brene `0803d8b` (paket `com.sukisu.nova`) → v0.17.
