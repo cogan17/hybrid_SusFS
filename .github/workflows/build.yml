@@ -155,10 +155,16 @@ jobs:
           mode=(--prerelease); [ "$RELEASE_TYPE" = "Release" ] && mode=(--latest)
           gh release create "$VERSION" "$zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" "${mode[@]}" \
             --title "hybrid_susfs $VERSION" --notes-file notes.md
+          tools/telegram.sh info/build.env "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$VERSION" > telegram.txt
           {
             echo "## Terbit / published"
             echo "- 🇮🇩 Terbit: [$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$VERSION) ($RELEASE_TYPE)"
             echo "- 🇬🇧 Published: [$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$VERSION) ($RELEASE_TYPE)"
+            echo
+            echo '### 📣 Teks CoPas Telegram'
+            echo '```'
+            cat telegram.txt
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
   summary:

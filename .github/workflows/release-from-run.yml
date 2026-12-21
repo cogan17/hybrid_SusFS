@@ -1,5 +1,7 @@
 name: Rilis dari run
 
+# Aksi "teks_saja": hanya menampilkan catatan rilis + teks CoPas Telegram di ringkasan run, tanpa
+# menerbitkan rilis dan tanpa mengunduh ZIP (hemat). Aksi "rilis" (bawaan): seperti di bawah.
 # Menerbitkan satu run hybrid_susfs Builder (CI) yang hijau dari Utama sebagai rilis, setelah ZIP-nya
 # diuji di HP (meniru Rilis dari run Cogan Kernel). ZIP diambil apa adanya dari artifact dan dicek
 # digest-nya, jadi yang terbit sama persis dengan yang diuji. Tag = versi di build.env (vX.Y). Tag yang
@@ -12,6 +14,13 @@ on:
         description: "ID run Builder yang hijau / green Builder run ID"
         required: true
         type: string
+      aksi:
+        description: "rilis = terbitkan Pre-Release; teks_saja = catatan & teks Telegram saja, tanpa menerbitkan rilis / rilis publishes a Pre-Release; teks_saja = notes and Telegram text only, no release"
+        type: choice
+        default: "rilis"
+        options:
+          - "rilis"
+          - "teks_saja"
       # Modul ini SELALU Pre-Release: detektor berkembang tiap hari, tidak ada rilis yang
       # bisa dianggap final/Latest (owner, 20 Nov 2026). Opsi "Release/Latest" dihapus.
       diuji_di_hp:
@@ -46,6 +55,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       SOURCE_RUN: ${{ inputs.run_id }}
+      AKSI: ${{ inputs.aksi }}
       TESTED: ${{ inputs.diuji_di_hp }}
       NOTE: ${{ inputs.catatan }}
       NOTE_EN: ${{ inputs.catatan_en }}
@@ -82,25 +92,31 @@ jobs:
           version="$(sed -n "s/^VERSION='\(.*\)'\$/\1/p" info/build.env)"
           sha="$(sed -n "s/^SHA256='\(.*\)'\$/\1/p" info/build.env)"
           [[ "$version" =~ ^v[0-9]+\.[0-9]+$ ]] || { echo "::error::Versi di build.env tidak sah / invalid version: '$version'"; exit 1; }
-          name="hybrid_susfs_$version.zip"
-          read -r id digest < <(awk -F'\t' -v n="$name" '$2 == n {print $1, $3; exit}' artifacts.tsv) \
-            || { echo "::error::$name tidak ada atau kedaluwarsa / missing or expired"; exit 1; }
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "files/$name"
-          # An unarchived artifact may still arrive wrapped in a ZIP that holds only itself.
-          if [ "sha256:$(sha256sum "files/$name" | cut -d' ' -f1)" != "$digest" ] \
-             && [ "$(unzip -Z1 "files/$name" 2>/dev/null)" = "$name" ]; then
-            unzip -p "files/$name" "$name" > unwrapped && mv unwrapped "files/$name"
-          fi
-          [ "sha256:$(sha256sum "files/$name" | cut -d' ' -f1)" = "$digest" ] \
-            || { echo "::error::$name: SHA256 berbeda dari artifact / differs from the artifact"; exit 1; }
-          [ "$(sha256sum "files/$name" | cut -d' ' -f1)" = "$sha" ] \
-            || { echo "::error::$name: SHA256 berbeda dari build.env / differs from build.env"; exit 1; }
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          # ZIP hanya diperlukan saat benar-benar menerbitkan rilis; teks_saja tidak mengunduhnya (hemat).
+          if [ "$AKSI" = rilis ]; then
+            name="hybrid_susfs_$version.zip"
+            read -r id digest < <(awk -F'\t' -v n="$name" '$2 == n {print $1, $3; exit}' artifacts.tsv) \
+              || { echo "::error::$name tidak ada atau kedaluwarsa / missing or expired"; exit 1; }
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "files/$name"
+            # An unarchived artifact may still arrive wrapped in a ZIP that holds only itself.
+            if [ "sha256:$(sha256sum "files/$name" | cut -d' ' -f1)" != "$digest" ] \
+               && [ "$(unzip -Z1 "files/$name" 2>/dev/null)" = "$name" ]; then
+              unzip -p "files/$name" "$name" > unwrapped && mv unwrapped "files/$name"
+            fi
+            [ "sha256:$(sha256sum "files/$name" | cut -d' ' -f1)" = "$digest" ] \
+              || { echo "::error::$name: SHA256 berbeda dari artifact / differs from the artifact"; exit 1; }
+            [ "$(sha256sum "files/$name" | cut -d' ' -f1)" = "$sha" ] \
+              || { echo "::error::$name: SHA256 berbeda dari build.env / differs from build.env"; exit 1; }
+            ls -la files
+          fi
+          # Catatan rilis + teks CoPas Telegram (keduanya dipakai di langkah berikutnya).
           tools/release_notes.sh info/build.env "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" \
             "$TESTED" "$NOTE" "$NOTE_EN" > notes.md
-          ls -la files
+          tools/telegram.sh info/build.env "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$version" > telegram.txt
 
       - name: Terbitkan / publish
+        if: ${{ inputs.aksi == 'rilis' }}
         run: |
           set -euo pipefail
           replaced=false
@@ -139,6 +155,32 @@ jobs:
             cat notes.md
             echo
             echo '</details>'
+            echo
+            echo '### 📣 Teks CoPas Telegram'
+            echo '```'
+            cat telegram.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Teks saja (tanpa rilis) / text only (no release)
+        if: ${{ inputs.aksi == 'teks_saja' }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## 📝 Catatan & teks Telegram saja / notes and Telegram text only"
+            echo "- 🇮🇩 Tidak ada rilis yang diterbitkan (aksi: teks_saja). Tautan unduh di teks menunjuk tag $VERSION yang akan ada setelah kamu merilis."
+            echo "- 🇬🇧 No release was published (action: teks_saja). The download link points to tag $VERSION, which will exist once you publish."
+            echo
+            echo '<details open><summary>📝 Catatan rilis / Release notes</summary>'
+            echo
+            cat notes.md
+            echo
+            echo '</details>'
+            echo
+            echo '### 📣 Teks CoPas Telegram'
+            echo '```'
+            cat telegram.txt
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Ringkasan bila gagal / summary on failure
