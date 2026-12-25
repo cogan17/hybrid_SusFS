@@ -103,6 +103,7 @@ In the Actions tab: **hybrid_susfs Builder** builds, **Rilis dari run** publishe
 
 | Version | Result |
 |---|---|
+| v0.22 | ✅ 25 Dec 2026, tested on the phone. Remove chosen app folders now re-deletes automatically; listed apps keep working. Cleaner bootconfig spoof, BreKSU manager support |
 | v0.17 | ✅ 25 Nov 2026, Pre-Release. SukiSU Nova package support (com.sukisu.nova). Small change, deemed no issue |
 | v0.16 | ✅ 25 Nov 2026, Pre-Release. Spoof libstagefright.so toggle (off by default, from BRENE v0.0.77). Deemed no issue |
 | v0.15 | ✅ 20 Nov 2026, tested on the phone. Tidy root cgroup toggle: Futile Test → Normal; manager & WebUI OK, Duck 0/0, VD no regression (Cogan-Kernel #194) |
