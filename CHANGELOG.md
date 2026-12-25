@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.22
+
+- 🇮🇩 Perbaikan **Hapus folder app pilihan**: penghapus ulang otomatis di v0.21 ternyata tidak pernah jalan (file-nya tidak punya izin eksekusi), jadi folder hanya terhapus saat boot. Sekarang folder yang dibuat lagi langsung dihapus. Default tetap mati.
+- 🇬🇧 Fixed **Remove chosen app folders**: the automatic re-delete in v0.21 never actually ran (its file had no execute permission), so folders were only removed at boot. Recreated folders are now removed right away. Still off by default.
+- 🇮🇩 **Spoof cmdline/bootconfig** kini juga membuang `verifiedbooterror` dan `verifyerrorpart`, dan mengubah `vbmeta.device_state` dari `unlocked` ke `locked` (dari SideX). Hanya berlaku bila toggle-nya menyala.
+- 🇬🇧 **Spoof cmdline/bootconfig** now also removes `verifiedbooterror` and `verifyerrorpart`, and changes `vbmeta.device_state` from `unlocked` to `locked` (from SideX). Only applies when the toggle is on.
+- 🇮🇩 Tambah dukungan manager **BreKSU** (`com.rrr333nnn333.breksu`, dari BRENE).
+- 🇬🇧 Added support for the **BreKSU** manager (`com.rrr333nnn333.breksu`, from BRENE).
+
 ## v0.21
 
 - 🇮🇩 Fitur **Hapus folder app pilihan** kini juga menghapus **ulang** folder begitu dibuat lagi (inotify). v0.20 hanya menghapus saat boot, jadi app yang aktif jalan (mis. Shizuku, Termux) membuat ulang folder `Android/data/<paket>`-nya dan tetap ketahuan Duck (Dangerous Apps / HMA mismatch). Sekarang `Android/{data,media,obb}` diawasi; folder paket di daftar langsung dihapus lagi tiap muncul. Masih *best-effort* (ada celah waktu sepersekian detik). Default tetap mati.

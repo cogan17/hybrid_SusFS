@@ -25,7 +25,7 @@ Format baris wajib: `| Sumber | hash penuh | judul | alasan |` (dipotong per `|`
 | Brene | 1ae9cef1572b5d2e5c442835778de724572c5779 | add: exceptions to /data/local/tmp hiding (#72) | Kustomisasi pengecualian, bukan anti-deteksi; ditunda sampai ada kebutuhan pengguna |
 | Brene | 32aeb16e109dfc5d8f71c15f54224028f255f775 | webui: update PlayIntegrityFork module id | Khusus WebUI Brene (daftar kompatibilitas modul), WebUI hybrid_susfs berbeda |
 | Brene | fcfcc82a6c048d35b0075c9d0dd2cdee8a985fb6 | webui: add zygisk-detach module to Incompatible/Untested modules | Khusus WebUI Brene (daftar kompatibilitas modul) |
-| Brene | d96d370c3168ac502108e84c5f4d851751ed8135 | add: Remove suspicious directories in /sdcard/Android/[data, media, obb] | Brene menghapus folder; hybrid_susfs menyembunyikan (sus_path_loop) yang lebih aman, tanpa hapus data |
+| Brene | d96d370c3168ac502108e84c5f4d851751ed8135 | add: Remove suspicious directories in /sdcard/Android/[data, media, obb] | Awalnya dilewati; sejak v0.20 hybrid_susfs punya versi sendiri (hapus folder app pilihan) karena sus_path tidak mempan di FUSE |
 | Brene | f405fc955903d13eff4fdfe7851af93677dd288c | fix: add executable permission to remove_sus_dir.sh file | Skrip khusus Brene, tidak dipakai hybrid_susfs |
 | Brene | 9b2a033bd46bb6bd5568ffdd6574ff90ac73d200 | add: Hide Gapps | Sudah ada di hybrid_susfs (hide_gapps dari SideX) |
 | Brene | 5a33512a49b451159a3dd069bc8be3cc3120f880 | add: exceptions to Hide non-standard /sdcard paths | Kustomisasi pengecualian, bukan anti-deteksi |
@@ -53,5 +53,9 @@ Format baris wajib: `| Sumber | hash penuh | judul | alasan |` (dipotong per `|`
 | Brene | 03af5461a5061f62e7451e9f018db5e1dfaf780b | webui: add BetterKnownInstalled (BKI) module (detectable module) | Khusus WebUI Brene (daftar modul) |
 | Brene | b25b4ffd43fba61e85c45f822802b55ae74b8868 | webui: update the Integrity Box module id | Khusus WebUI Brene |
 | Brene | 1f6bc37a8c8895ed378de658a33e140ab20bc072 | webui: minor changes | Khusus WebUI Brene |
+| Brene | 9f21eb095ffe75ff9b653c0bb9aa7ac3d86b0d33 | bump: version to v0.0.79 | Versi Brene |
+| Brene | 857e5cd72fdcdb37e0e3e78ff675c492a1928991 | webui: add NM File Hide module to incompatible/untested modules | Khusus WebUI Brene (daftar kompatibilitas modul) |
+| Brene | b3e727daf07ed470d2b92487857ab38a007eee83 | add: "Expose sus paths to root allowed apps" toggle | Membuka path tersembunyi ke semua app yang diberi root (mengurangi penyembunyian); set_sus_path_uid_filter mengganti seluruh daftar, jadi bentrok dengan pengecualian manager di hide_data_adb |
+| Brene | 6aba7b0505d4ee3e3d80c3567deb0c25a1eb8acd | webui: drop BreWheel module | Khusus WebUI Brene |
 
-Diambil dari tinjauan yang sama (tidak dicatat di atas): Brene `0803d8b` (paket `com.sukisu.nova`) → v0.17.
+Diambil dari tinjauan yang sama (tidak dicatat di atas): Brene `0803d8b` (paket `com.sukisu.nova`) → v0.17. SideX `a7d3552` (bersihkan bootconfig) dan Brene `1b4c50f` (paket `com.rrr333nnn333.breksu`) → v0.22.
