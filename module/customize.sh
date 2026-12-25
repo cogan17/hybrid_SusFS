@@ -82,7 +82,8 @@ cp $NEW_BIN $DEST_BIN_DIR/.ksu_susfs.new && chmod 755 $DEST_BIN_DIR/.ksu_susfs.n
 rm -f $DEST_BIN_DIR/susfs && ln -s $SUSFS_BIN $DEST_BIN_DIR/susfs || txn_rollback # nama yang dipakai skrip Brene
 rm -rf $TXN
 sha256sum $SUSFS_BIN | cut -d' ' -f1 > $MODPATH/.installed_bin.sha256
-chmod 755 $MODPATH/inotify.sh
+# Handler inotifyd dijalankan langsung (exec): tanpa izin eksekusi gagal diam-diam
+chmod 755 $MODPATH/inotify.sh $MODPATH/hide_app_dirs_watch.sh
 
 # Modul SUSFS lain bentrok (binary dan aturan ganda): matikan dengan penanda, dicatat untuk uninstall.
 # Uninstall hanya mengaktifkan lagi bila file disable masih berisi penanda kita (bukan pilihan pemilik).
